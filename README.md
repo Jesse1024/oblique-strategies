@@ -3,6 +3,8 @@
 > *“Trust the card even if its appropriateness is quite unclear.”*  
 > **Brian Eno & Peter Schmidt《斜向策略》全五代官方盒装 + 日记拾遗（170 张权威档案）交互式实体典藏牌桌，内置 1980s 日本环境音乐（Kankyō Ongaku）复古磁带机。**
 
+**在线体验：** https://jesse1024.github.io/oblique-strategies/
+
 ![深夜胡桃木牌桌单抽预览](docs/preview-tabletop.png)
 
 ## ✨ 项目特色

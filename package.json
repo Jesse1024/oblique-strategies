@@ -10,8 +10,9 @@
   },
   "repository": {
     "type": "git",
-    "url": "https://github.com/chenxiuxiu1/oblique-strategies.git"
+    "url": "https://github.com/Jesse1024/oblique-strategies.git"
   },
+  "homepage": "https://jesse1024.github.io/oblique-strategies/",
   "keywords": [
     "oblique-strategies",
     "brian-eno",
@@ -22,6 +23,6 @@
     "creativity",
     "card-game"
   ],
-  "author": "chenxiuxiu1",
+  "author": "Jesse1024",
   "license": "MIT"
 }
