@@ -844,3 +844,170 @@ body.lang-en .textbox .zh-line { display: none; }
   .discover-row { flex-wrap: wrap; }
   .discover-slot .card { --cw: min(280px, 80vw); }
 }
+
+/* =================================================================
+   7. 手机端适配（iOS / Android，宽度 ≤ 720px）
+   —— 只在窄屏与触屏生效，桌面端样式一字不动
+   ================================================================= */
+@media (max-width: 720px) {
+  html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+  html, body { height: auto; min-height: 100%; }
+  body {
+    overflow-x: hidden;
+    overflow-y: auto;
+    -webkit-tap-highlight-color: rgba(223,184,96,.14);
+  }
+
+  .desk-frame {
+    width: 100%; height: auto;
+    min-height: 100vh; min-height: 100dvh;
+    padding: calc(8px + env(safe-area-inset-top)) calc(10px + env(safe-area-inset-right)) calc(16px + env(safe-area-inset-bottom)) calc(10px + env(safe-area-inset-left));
+    gap: 8px;
+  }
+  .brass-corner { width: 20px; height: 20px; border-width: 1.5px; }
+  .brass-corner::after { width: 4px; height: 4px; }
+  .brass-corner.tl::after, .brass-corner.tr::after { top: 3px; }
+  .brass-corner.tl::after, .brass-corner.bl::after { left: 3px; }
+  .brass-corner.tr::after, .brass-corner.br::after { right: 3px; }
+  .brass-corner.bl::after, .brass-corner.br::after { bottom: 3px; }
+
+  /* ---- 顶栏：品牌 + 分格控件 ---- */
+  .topbar { flex-direction: column; align-items: stretch; gap: 8px; padding: 8px 10px; border-radius: 9px; }
+  .brand { gap: 9px; }
+  .brand-mark { width: 26px; height: 26px; font-size: 13px; flex: none; }
+  .brand h1 { font-size: 15px; letter-spacing: .13em; line-height: 1.15; }
+  .brand p { font-size: 10.5px; line-height: 1.4; letter-spacing: .01em; margin-top: 3px; }
+
+  .controls { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; width: 100%; }
+  .select { grid-column: 1 / -1; justify-content: space-between; gap: 8px; font-size: 12px; }
+  .select select { flex: 1; min-width: 0; font-size: 16px; padding: 6px 8px; }
+  .btn { padding: 8px 6px; font-size: 12.5px; border-radius: 6px; line-height: 1.3; }
+  .btn.lg { padding: 11px 14px; font-size: 14.5px; }
+  .btn.sm { padding: 7px 6px; font-size: 12px; }
+
+  /* ---- 牌桌容器 ---- */
+  .playmat { padding: 12px 10px 16px; gap: 14px; border-radius: 13px; border-width: 2px; }
+  .mat-stitch { inset: 6px; border-radius: 9px; }
+
+  /* ---- 左侧：台灯 + 卡盒 + 按钮 ---- */
+  .left-desk { flex-direction: column; align-items: center; gap: 10px; padding: 0; }
+  .lamp-prop { align-self: center; padding: 4px 11px 4px 6px; gap: 7px; }
+  .lamp-shade { width: 22px; height: 22px; }
+  .lamp-label { font-size: 9px; letter-spacing: .12em; }
+
+  .box-tray { width: min(100%, 250px); max-width: 250px; padding: 11px 11px 10px; gap: 8px; border-radius: 12px; }
+  .tray-plate { font-size: 8px; letter-spacing: .1em; padding: 1px 7px; }
+  .deck { --cw: 118px; margin: 2px 0 4px; }
+  .deck:hover { transform: none; }
+  .deck:active { transform: translateY(1px) scale(.98); }
+  .deck-info span { font-size: 13px; }
+  .deck-info small { display: none; }
+  .deck-info::after { content: "轻触卡盒抽牌"; display: block; margin-top: 2px; font-size: 11.5px; color: var(--muted); }
+
+  .deck-buttons { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; width: 100%; max-width: 320px; margin: 0 auto; }
+  .deck-buttons .btn.primary { grid-column: 1 / -1; }
+  .deck-buttons .btn.accent { grid-column: 1 / 2; }
+  .deck-buttons .btn.ghost.sm { grid-column: 2 / 3; align-self: stretch; color: var(--ui); border-color: rgba(223,184,96,.4); }
+
+  /* ---- 中央舞台 ---- */
+  .stage { min-height: 44vh; padding: 4px 0 6px; }
+  .board-runes { width: min(340px, 92vw); height: min(340px, 92vw); opacity: .8; }
+  .stage-hint { max-width: 100%; padding: 18px 16px; border-radius: 12px; }
+  .hint-emblem { font-size: 22px; margin-bottom: 6px; }
+  .stage-hint .hint-en { font-size: 17.5px; line-height: 1.4; }
+  .stage-hint .hint-zh { display: none; }
+  .stage-hint::after {
+    content: "轻触卡盒抽牌，或点上方「三卡抉择」。";
+    display: block; margin-top: 10px;
+    font-family: var(--zh); font-size: 12.5px; line-height: 1.7; color: #bfb296;
+  }
+
+  .card { --cw: min(336px, 86vw); }
+  .stage-card-wrap { gap: 10px; width: 100%; }
+  .card-tip { font-size: 11.5px; }
+  .stage-actions { gap: 8px; }
+  .stage-actions .btn { padding: 10px 13px; font-size: 13px; }
+
+  /* ---- 三卡抉择：竖排单列，卡片够大能读清 ---- */
+  .discover-wrap { gap: 12px; }
+  .discover-title { font-size: 13px; letter-spacing: .06em; padding: 6px 14px; line-height: 1.55; text-align: center; }
+  .discover-row { flex-direction: column; flex-wrap: nowrap; gap: 16px; width: 100%; }
+  .discover-slot { gap: 8px; }
+  .discover-slot .card { --cw: min(244px, 66vw); }
+  .discover-slot:hover { transform: none; }
+  .discover-pick { font-size: 13px; padding: 8px 18px; }
+
+  /* ---- 右侧：磁带机 + 手札 ---- */
+  .right-desk { gap: 12px; }
+  .tape-deck { padding: 11px 11px 12px; gap: 8px; border-radius: 11px; }
+  .tape-badge { font-size: 10px; letter-spacing: .04em; }
+  .cassette-window { grid-template-columns: 30px 1fr 30px; gap: 6px; padding: 8px; }
+  .reel { width: 28px; height: 28px; }
+  .tl-artist { font-size: 10.5px; }
+  .tl-title { font-size: 13.5px; }
+  .tl-album { font-size: 10.5px; }
+  .tape-progress { grid-template-columns: 30px 1fr 30px; gap: 5px; font-size: 10.5px; }
+  .tape-progress input[type="range"], .vol-row input[type="range"] { height: 22px; }
+  .tape-controls { grid-template-columns: 44px 1fr 44px; gap: 8px; }
+  .tbtn { padding: 10px 6px; font-size: 12.5px; border-radius: 7px; }
+  .tape-row select { font-size: 16px; padding: 6px 8px; }
+  .vol-row { font-size: 11px; gap: 6px; }
+  .local-audio-btn { padding: 6px 8px; }
+
+  .notebook { padding: 11px 11px 12px; border-radius: 11px; }
+  .history-list { max-height: 300px; }
+  .history-item { padding: 9px 9px; }
+  .history-item .hi-en { font-size: 13.5px; }
+  .history-item .hi-zh { font-size: 12px; }
+  .history-empty { margin: 14px 6px; font-size: 12px; }
+
+  /* ---- 弹窗 ---- */
+  .modal-panel { width: calc(100% - 18px); max-height: calc(100% - 24px); padding: 20px 14px 18px; border-radius: 12px; }
+  .modal-panel h2 { font-size: 16px; padding-right: 34px; }
+  .modal-panel.wide { width: calc(100% - 12px); height: calc(100% - 20px); padding: 14px 10px 10px; }
+  .modal-head { flex-direction: column; align-items: stretch; gap: 8px; padding-right: 40px; }
+  .filters { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+  .filters input { width: 100%; grid-column: 1 / -1; font-size: 16px; padding: 8px 10px; }
+  .filters select { width: 100%; font-size: 16px; padding: 7px 8px; }
+  .gallery-meta { font-size: 12px; margin: 8px 0; }
+  .gallery-grid { grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 14px 8px; padding: 8px 2px 18px; }
+  .gallery-grid .card { --cw: min(158px, 42vw); }
+  .gallery-grid .card:hover { transform: none; }
+  .close { width: 36px; height: 36px; font-size: 22px; top: 8px; right: 8px; }
+
+  .modal-panel.view { flex-direction: column; gap: 14px; padding: 44px 14px 18px; align-items: center; }
+  #viewCard .card { --cw: min(300px, 78vw, 46vh) !important; }
+  .view-info { max-width: 100%; font-size: 13.5px; line-height: 1.75; }
+  .view-info h3 { font-size: 21px; }
+  .view-info .view-zh { font-size: 15.5px; }
+  .view-info .tag { font-size: 12px; }
+  .view-info .variants li { font-size: 14px; }
+  .view-info .view-btns { flex-wrap: wrap; gap: 8px; }
+
+  .about { font-size: 13px; line-height: 1.8; }
+  .about h3 { font-size: 14.5px; }
+  .about table { display: block; overflow-x: auto; font-size: 11.5px; }
+
+  #toast { max-width: calc(100vw - 28px); text-align: center; bottom: calc(22px + env(safe-area-inset-bottom)) !important; }
+}
+
+/* 触屏设备：悬停效果会「粘住」，统一关掉，靠 :active 给反馈 */
+@media (hover: none), (pointer: coarse) {
+  .btn:hover, .select select:hover, .tbtn:hover, .local-audio-btn:hover, .close:hover,
+  .deck:hover .deck-top, .deck:hover { box-shadow: none; border-color: rgba(223,184,96,.4); }
+  .deck:hover .deck-top { box-shadow: inset 0 0 0 5px #0a0806, inset 0 0 0 6.5px rgba(223,184,96,.62); }
+  .deck:hover { transform: none; }
+  .history-item:hover { transform: none; }
+  .gallery-grid .card:hover { transform: none; }
+  .discover-slot:hover { transform: none; }
+  .btn.primary:hover { box-shadow: 0 5px 16px rgba(0,0,0,.55), inset 0 1px 0 rgba(255,245,205,.38); }
+  button, .btn, a, select, input { touch-action: manipulation; }
+}
+
+/* 横屏手机：宽度超过 720 但高度很小，卡片按高度收一收 */
+@media (pointer: coarse) and (orientation: landscape) and (max-height: 560px) {
+  .card { --cw: min(300px, 52vh); }
+  .discover-slot .card { --cw: min(190px, 40vh); }
+  .stage-hint .hint-en { font-size: 17px; }
+  .stage-hint { padding: 14px 18px; }
+}

@@ -876,9 +876,31 @@
     return stage;
   }
 
+  /* 手机端：抽牌后把舞台滚到视野中央；桌面端（宽 > 720）完全不动 */
+  const isPhoneViewport = () => window.matchMedia("(max-width: 720px), (pointer: coarse) and (orientation: landscape) and (max-height: 560px)").matches;
+  function focusStageOnPhone(stage) {
+    if (isPhoneViewport() && stage) stage.scrollIntoView({ block: "center" });
+  }
+
   function copyCardText(card) {
     const line = card.text ? `${card.text}${card.zh ? `\n${card.zh}` : ""}\n— Oblique Strategies` : `${specialName(card)}\n— Oblique Strategies`;
-    navigator.clipboard?.writeText(line).then(() => toast("已复制策略词条到剪贴板")).catch(() => toast("复制失败"));
+    const ok = () => toast("已复制策略词条到剪贴板");
+    const legacy = () => {
+      try {
+        const ta = document.createElement("textarea");
+        ta.value = line;
+        ta.setAttribute("readonly", "");
+        ta.style.cssText = "position:fixed;left:-9999px;top:0;opacity:0";
+        document.body.appendChild(ta);
+        ta.select();
+        ta.setSelectionRange(0, line.length);
+        const done = document.execCommand("copy");
+        ta.remove();
+        done ? ok() : toast("复制失败");
+      } catch (e) { toast("复制失败"); }
+    };
+    if (navigator.clipboard?.writeText) navigator.clipboard.writeText(line).then(ok).catch(legacy);
+    else legacy();
   }
 
   function presentSingleCard(card, { instant = false, recordHistory = true } = {}) {
@@ -907,6 +929,7 @@
       <button class="btn ghost" data-act="detail">历代考据</button>`;
     wrap.appendChild(actions);
     stage.appendChild(wrap);
+    if (!instant) focusStageOnPhone(stage);
 
     actions.addEventListener("click", (e) => {
       const act = e.target.closest("[data-act]")?.dataset.act;
@@ -1052,7 +1075,7 @@
       });
     });
 
-    if (!instant) setTimeout(finishAll, 1150);
+    if (!instant) { focusStageOnPhone(stage); setTimeout(finishAll, 1150); }
   }
 
   function addHistory(card) {
