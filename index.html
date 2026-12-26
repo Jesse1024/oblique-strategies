@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Oblique Strategies · 斜向策略 深夜聆听室牌桌</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body class="lamp-on">
+  <!-- 胡桃木牌桌外框 -->
+  <div class="desk-frame">
+    <span class="brass-corner tl" aria-hidden="true"></span>
+    <span class="brass-corner tr" aria-hidden="true"></span>
+    <span class="brass-corner bl" aria-hidden="true"></span>
+    <span class="brass-corner br" aria-hidden="true"></span>
+
+    <!-- 台灯暖光投影层 -->
+    <div class="lamp-glow" aria-hidden="true"></div>
+    <canvas id="ambient" aria-hidden="true"></canvas>
+
+    <!-- 顶部黄铜铭牌栏 -->
+    <header class="topbar">
+      <div class="brand">
+        <span class="brand-mark">✦</span>
+        <div>
+          <h1>OBLIQUE STRATEGIES</h1>
+          <p>斜向策略 · Brian Eno &amp; Peter Schmidt 深夜聆听室牌桌</p>
+        </div>
+      </div>
+      <nav class="controls">
+        <label class="select">
+          <span>牌组</span>
+          <select id="editionSelect"></select>
+        </label>
+        <button id="langBtn" class="btn" aria-pressed="true" title="切换卡面中英双语或纯英文">卡面：中英</button>
+        <button id="lampBtn" class="btn" aria-pressed="true" title="切换桌面黄铜台灯亮度">台灯：暖亮</button>
+        <button id="soundBtn" class="btn" aria-pressed="true" title="抽卡时的五声音阶风铃音效">抽卡音效：开</button>
+        <button id="galleryBtn" class="btn">全卡图鉴</button>
+        <button id="aboutBtn" class="btn ghost">档案考据</button>
+      </nav>
+    </header>
+
+    <!-- 内嵌墨绿绒布牌桌主区域 -->
+    <main class="playmat">
+      <div class="mat-stitch" aria-hidden="true"></div>
+
+      <!-- 左侧桌面：台灯底座 + 1975 实体黑金卡盒 -->
+      <section class="left-desk">
+        <div class="lamp-prop" id="lampProp" title="点击开关桌面黄铜台灯">
+          <div class="lamp-shade"></div>
+          <div class="lamp-ring"></div>
+          <span class="lamp-label">STUDIO LAMP</span>
+        </div>
+
+        <div class="box-tray">
+          <div class="tray-plate">EDITION ARCHIVE · 1975–2001</div>
+          <button id="deck" class="deck" aria-label="点击牌堆抽一张卡">
+            <span class="spare-card c1" aria-hidden="true"></span>
+            <span class="spare-card c2" aria-hidden="true"></span>
+            <span class="deck-stack" aria-hidden="true"></span>
+            <span class="deck-top card-back-art"></span>
+          </button>
+          <div class="deck-info">
+            <span id="deckCount">—</span>
+            <small>点击卡盒或按 <kbd>空格</kbd> 抽牌</small>
+          </div>
+        </div>
+
+        <div class="deck-buttons">
+          <button id="drawOneBtn" class="btn primary lg">✦ 抽一张卡</button>
+          <button id="discoverBtn" class="btn accent">❖ 三卡抉择（发现）</button>
+          <button id="shuffleBtn" class="btn ghost sm">重新洗牌</button>
+        </div>
+      </section>
+
+      <!-- 中央绒布舞台：金色星轨法阵 + 抽卡爆发演出 -->
+      <section id="stage" class="stage" aria-live="polite">
+        <!-- 桌面暗刻星轨与声波圆阵 -->
+        <svg class="board-runes" id="boardRunes" viewBox="0 0 600 600" aria-hidden="true">
+          <defs>
+            <radialGradient id="runeGlow" cx="50%" cy="50%" r="50%">
+              <stop offset="0%" stop-color="var(--burst-c, #f0c869)" stop-opacity=".28" />
+              <stop offset="65%" stop-color="var(--burst-c, #f0c869)" stop-opacity=".06" />
+              <stop offset="100%" stop-color="#000" stop-opacity="0" />
+            </radialGradient>
+          </defs>
+          <circle cx="300" cy="300" r="275" fill="url(#runeGlow)" />
+          <circle cx="300" cy="300" r="252" fill="none" stroke="currentColor" stroke-width="1" stroke-dasharray="3 9" opacity=".38" />
+          <circle cx="300" cy="300" r="218" fill="none" stroke="currentColor" stroke-width="1.4" opacity=".34" />
+          <circle cx="300" cy="300" r="176" fill="none" stroke="currentColor" stroke-width="1" stroke-dasharray="14 8 3 8" opacity=".3" />
+          <polygon points="300,76 494,412 106,412" fill="none" stroke="currentColor" stroke-width=".9" opacity=".18" />
+          <polygon points="300,524 494,188 106,188" fill="none" stroke="currentColor" stroke-width=".9" opacity=".18" />
+          <line x1="36" y1="300" x2="564" y2="300" stroke="currentColor" stroke-width=".8" opacity=".2" />
+          <line x1="300" y1="36" x2="300" y2="564" stroke="currentColor" stroke-width=".8" opacity=".2" />
+          <rect x="196" y="152" width="208" height="296" rx="16" fill="none" stroke="currentColor" stroke-width="1.2" stroke-dasharray="6 6" opacity=".28" />
+        </svg>
+
+        <div class="stage-hint" id="stageHint">
+          <div class="hint-emblem">✦</div>
+          <p class="hint-en">“Trust the card even if its appropriateness is quite unclear.”</p>
+          <p class="hint-zh">即使眼下看不出关联，也请试着相信抽到的那张牌。<br/>点击左侧黑金卡盒抽牌，或右上角播放日本环境音乐。</p>
+        </div>
+      </section>
+
+      <!-- 右侧桌面：Kankyō Ongaku 复古磁带机 + 热茶与皮质手札 -->
+      <aside class="right-desk">
+        <!-- 1980s 环境音乐卡带机 -->
+        <section class="tape-deck" aria-label="环境音乐磁带播放器">
+          <div class="tape-head">
+            <span class="tape-badge">KANKYŌ ONGAKU · 環境音楽</span>
+            <span class="vu" id="vuMeter" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
+          </div>
+
+          <!-- 卡带视窗与双转盘 -->
+          <div class="cassette-window" id="cassetteWin">
+            <div class="reel" id="reelL"><span></span></div>
+            <div class="tape-label">
+              <div class="tl-artist" id="trackArtist">吉村弘 · Hiroshi Yoshimura</div>
+              <div class="tl-title" id="trackTitle">Water Copy</div>
+              <div class="tl-album" id="trackAlbum">Music for Nine Post Cards (1982)</div>
+            </div>
+            <div class="reel" id="reelR"><span></span></div>
+          </div>
+
+          <!-- 进度条 -->
+          <div class="tape-progress">
+            <span id="timeCur">0:00</span>
+            <input id="seekBar" type="range" min="0" max="1000" value="0" aria-label="播放进度" />
+            <span id="timeDur">--:--</span>
+          </div>
+
+          <!-- 播放控制键 -->
+          <div class="tape-controls">
+            <button id="prevTrackBtn" class="tbtn" title="上一首">⏮</button>
+            <button id="playTrackBtn" class="tbtn play" title="播放 / 暂停">▶ 播放氛围乐</button>
+            <button id="nextTrackBtn" class="tbtn" title="下一首">⏭</button>
+          </div>
+
+          <div class="tape-row">
+            <select id="trackSelect" aria-label="选择氛围音乐曲目"></select>
+          </div>
+          <div class="tape-row vol-row">
+            <span>音量</span>
+            <input id="volBar" type="range" min="0" max="100" value="65" aria-label="音乐音量" />
+            <label class="local-audio-btn" title="导入你电脑上的本地音频文件">
+              +本地曲
+              <input id="localAudioInput" type="file" accept="audio/*" hidden />
+            </label>
+          </div>
+          <audio id="bgmAudio" preload="metadata"></audio>
+        </section>
+
+        <!-- 桌面热茶 + 抽牌手札 -->
+        <section class="notebook">
+          <div class="notebook-head">
+            <div class="tea-cup" aria-hidden="true" title="一盏清茶">
+              <span class="steam s1"></span><span class="steam s2"></span>
+              <span class="cup-rim"></span>
+            </div>
+            <h2>桌面灵感手札 <span id="historyCount">0</span></h2>
+          </div>
+          <div id="historyList" class="history-list">
+            <p class="history-empty" id="historyEmpty">抽出的策略卡会记录在此处，点击可随时重读。</p>
+          </div>
+        </section>
+      </aside>
+    </main>
+  </div>
+
+  <!-- 全卡图鉴弹窗 -->
+  <div id="galleryModal" class="modal" hidden>
+    <div class="modal-panel wide">
+      <div class="modal-head">
+        <h2>全卡图鉴 · 170 Cards Collection</h2>
+        <div class="filters">
+          <input id="searchInput" type="search" placeholder="搜索英文原句或中文译文…" />
+          <select id="suitFilter"></select>
+          <select id="rarityFilter"></select>
+        </div>
+        <button class="close" data-close aria-label="关闭">×</button>
+      </div>
+      <p class="gallery-meta" id="galleryMeta"></p>
+      <div id="galleryGrid" class="gallery-grid"></div>
+    </div>
+  </div>
+
+  <!-- 单卡放大与历代原文弹窗 -->
+  <div id="viewModal" class="modal" hidden>
+    <div class="modal-panel view">
+      <button class="close" data-close aria-label="关闭">×</button>
+      <div id="viewCard"></div>
+      <div id="viewInfo" class="view-info"></div>
+    </div>
+  </div>
+
+  <!-- 档案考据说明弹窗 -->
+  <div id="aboutModal" class="modal" hidden>
+    <div class="modal-panel">
+      <button class="close" data-close aria-label="关闭">×</button>
+      <h2>权威档案考据与场景说明</h2>
+      <div class="about" id="aboutBody"></div>
+    </div>
+  </div>
+
+  <script src="data/strategies.js"></script>
+  <script src="data/zh.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

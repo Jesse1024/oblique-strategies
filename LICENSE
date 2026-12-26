@@ -1,0 +1,39 @@
+MIT License (Application Code, UI Design, Procedural SVG & WebAudio Engine)
+
+Copyright (c) 2026 chenxiuxiu1
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+-------------------------------------------------------------------------------
+THIRD-PARTY CONTENT & ARCHIVAL NOTICE
+-------------------------------------------------------------------------------
+1. Oblique Strategies Aphorism Texts:
+   The original English aphorisms/prompts of "Oblique Strategies: Over One
+   Hundred Worthwhile Dilemmas" are Copyright (c) 1975–2001 Brian Eno and
+   Peter Schmidt. They are compiled here from public scholarly archives
+   (Gregory Taylor's rtqe.net historical archive and physical edition
+   transcriptions) strictly for educational, scholarly, and personal creative
+   reference. Official physical decks are available at https://www.enoshop.co.uk.
+
+2. Audio Recordings:
+   No copyrighted commercial audio recordings (.mp3/.flac) are distributed in
+   this repository. When deployed online (e.g., GitHub Pages), the built-in
+   tape deck synthesizes original procedural ambient soundscapes in real time
+   via the Web Audio API, and also allows users to load their own local audio
+   files.

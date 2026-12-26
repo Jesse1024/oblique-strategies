@@ -1,0 +1,11 @@
+node_modules/
+.DS_Store
+Thumbs.db
+*.log
+
+# 商业唱片音频仅保存在本地供个人聆听，不纳入公开 Git 仓库（避免版权争议与仓库体积膨胀）
+# 克隆仓库后可运行 npm run fetch:audio 本地获取，或直接使用内置 WebAudio 生成式环境音乐 / 导入本地音频
+audio/*.mp3
+audio/*.flac
+audio/*.wav
+audio/*.ogg

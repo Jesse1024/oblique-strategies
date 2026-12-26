@@ -1,0 +1,27 @@
+{
+  "name": "oblique-strategies-tabletop",
+  "version": "1.0.0",
+  "description": "Interactive collectible card tabletop for Brian Eno & Peter Schmidt's Oblique Strategies (170 canonical cards across Editions 1–5 & Eno's Diary) with procedural emblems and a Kankyō Ongaku tape deck.",
+  "type": "module",
+  "scripts": {
+    "start": "node tools/serve.mjs",
+    "build:data": "node tools/build-data.mjs",
+    "fetch:audio": "node tools/fetch-audio.mjs"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/chenxiuxiu1/oblique-strategies.git"
+  },
+  "keywords": [
+    "oblique-strategies",
+    "brian-eno",
+    "peter-schmidt",
+    "kankyo-ongaku",
+    "ambient-music",
+    "generative-art",
+    "creativity",
+    "card-game"
+  ],
+  "author": "chenxiuxiu1",
+  "license": "MIT"
+}
